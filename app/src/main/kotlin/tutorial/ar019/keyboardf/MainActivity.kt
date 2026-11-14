@@ -16,7 +16,8 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+// import androidx.compose.runtime.setValueimport
+import tutorial.ar019.keyboardf.ui.theme.KeyboardTheme 
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,6 +26,9 @@ class MainActivity : ComponentActivity() {
         // icons that stay readable, and safeDrawingPadding keeps the content clear of the bars.
         enableEdgeToEdge()
         setContent {
+        KeyboardTheme {
+            Deneme()
+           }
         }
     }
 }
@@ -45,9 +49,6 @@ fun Deneme() {
 @Composable
 fun CardPreview() {
     var test by rememberSaveable { mutableStateOf("") }
-    TextField(
-        value = test,
-        onValueChange = { test = it },
-    )
+    Deneme()
 }
 
