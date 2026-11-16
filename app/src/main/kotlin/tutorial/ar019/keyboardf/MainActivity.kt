@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
             var level = arrayOf(
                 "kkk aaa kkk aaa kkk aaa kk aaa kka aak kka aka kak aaa kkk aaa kkk aa kkk aak kka aak kak aka",
                 "eee mmm ee mm mm ee em em me me eme mem eme me eme mmm eee eem mme eme mem mme eme em mm ee eme ee mm", 
-                "Ford", 
+                "iii lll iii lll iii lll ii lli iil lil ili lli lil lll iii iil lli lli ili lil lii ill li il ll il li", 
                 "Mazda",
                 "Yukleniyor"
             )
@@ -66,10 +66,10 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Yazıyazma() {
-    var test by rememberSaveable { mutableStateOf("") }
+    var yazı by rememberSaveable { mutableStateOf("") }
     TextField(
-        value = test,
-        onValueChange = { test = it },
+        value = yazı,
+        onValueChange = { yazı = it },
      )
     }
  
