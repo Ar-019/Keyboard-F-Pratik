@@ -46,11 +46,6 @@ class MainActivity : ComponentActivity() {
             }
             KeyboardTheme(dynamicColor = false) {
              Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-             Row() {   
-                 TopAppBar()
-                      Arrangement = Arrangement.Start,
-                      Alignment.Vertical = Alignment.Top,
-              }
             Column(modifier = Modifier
             .fillMaxSize()
             .padding(48.dp),
