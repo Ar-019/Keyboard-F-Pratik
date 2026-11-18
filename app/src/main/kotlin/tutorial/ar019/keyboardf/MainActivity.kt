@@ -97,24 +97,3 @@ fun dugme2(onClick: () -> Unit) {
         Text("Level Change --")
       }
      }
-
-@OptIn(ExperimentalMaterial3Api::class)
-// @Preview
-@Composable
-fun TopAppBar() {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.primary,
-                ),
-                title = {
-                    Text("Keyboard F Pratik")
-                }
-            )
-        },
-    ) { innerPadding ->
-        (innerPadding)
-    }
-}

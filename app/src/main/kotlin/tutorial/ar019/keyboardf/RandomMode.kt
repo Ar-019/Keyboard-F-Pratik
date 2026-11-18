@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.unit.dp
 import kotlin.random.Random
+import java.util.*
 import tutorial.ar019.keyboardf.ui.theme.KeyboardTheme
 
 
@@ -33,7 +34,7 @@ class RandomMode(levelstringconvert: String) : ComponentActivity() {
            // var levelnumber by remember {mutableStateOf(0)}
             var yazım by remember {mutableStateOf("")}
             var labeltexts by remember {mutableStateOf("")}
-            var levelnumber = List(1) { Random.nextInt(0, 5) }
+            var levelnumber = (0..5).random()
             var level = arrayOf(
                 "kkk aaa kkk aaa kkk aaa kk aaa kka aak kka aka kak aaa kkk aaa kkk aa kkk aak kka aak kak aka", // 0
                 "eee mmm ee mm mm ee em em me me eme mem eme me eme mmm eee eem mme eme mem mme eme em mm ee eme ee mm", // 1
@@ -45,12 +46,12 @@ class RandomMode(levelstringconvert: String) : ComponentActivity() {
                 "Yukleniyor" // 7
             )
           // var levelstringconvert = (level[levelnumber]) 
-            if (levelnumber > 5) {
-                levelnumber--
-            }
-            if (levelnumber < 0) {
-                levelnumber++
-            }
+           // if (levelnumber > 5) {
+            //    levelnumber--
+           // }
+           // if (levelnumber < 0) {
+             //   levelnumber++
+           // }
             KeyboardTheme(dynamicColor = false) {
              Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             Column(modifier = Modifier
@@ -59,10 +60,8 @@ class RandomMode(levelstringconvert: String) : ComponentActivity() {
         verticalArrangement = Arrangement.spacedBy(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,) {
                    Text(level[levelnumber])
-                    dugme(onClick = { levelnumber++ })
-                    dugme2(onClick = { levelnumber-- })
-                   // dugmerandom(onClick = { randomValues })
-                    Yazıyazma(yazı = yazım, labeltext = labeltexts)
+                    dugmerandom(onClick = { levelnumber })
+                    Yazıyazmarandom(yazı = yazım, labeltext = labeltexts)
              }
             }
            }
@@ -73,7 +72,7 @@ class RandomMode(levelstringconvert: String) : ComponentActivity() {
 
 
 @Composable
-fun Yazıyazma(yazı: String, labeltext: String) {
+fun Yazıyazmarandom(yazı: String, labeltext: String) {
     var yazı by remember { mutableStateOf("") }
     var labeltext by remember { mutableStateOf("")}
     TextField(
@@ -82,22 +81,6 @@ fun Yazıyazma(yazı: String, labeltext: String) {
         label = {Text(labeltext)},
      )
     }
- 
- @Composable
- fun dugme(onClick: () -> Unit) {
-         TextButton(onClick = { onClick() },
-    ) {
-        Text("Level Change")
-      }
-     }
-     
-@Composable
-fun dugme2(onClick: () -> Unit) {
-         TextButton(onClick = { onClick() },
-    ) {
-        Text("Level Change --")
-      }
-     }
 
 @Composable
  fun dugmerandom(onClick: () -> Unit) {
