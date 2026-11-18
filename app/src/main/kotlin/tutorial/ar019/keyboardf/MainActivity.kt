@@ -6,13 +6,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Arrangement.HorizontalOrVertical
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,6 +19,7 @@ import androidx.compose.ui.res.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.unit.dp
+import kotlin.random.Random
 import tutorial.ar019.keyboardf.ui.theme.KeyboardTheme
 
 class MainActivity(levelstringconvert: String) : ComponentActivity() {
@@ -33,16 +32,18 @@ class MainActivity(levelstringconvert: String) : ComponentActivity() {
             var levelnumber by remember {mutableStateOf(0)}
             var yazım by remember {mutableStateOf("")}
             var labeltexts by remember {mutableStateOf("")}
+           // val randomValues = levelnumber(Random(0))
             var level = arrayOf(
                 "kkk aaa kkk aaa kkk aaa kk aaa kka aak kka aka kak aaa kkk aaa kkk aa kkk aak kka aak kak aka", // 0
                 "eee mmm ee mm mm ee em em me me eme mem eme me eme mmm eee eem mme eme mem mme eme em mm ee eme ee mm", // 1
                 "iii lll iii lll iii lll ii lli iil lil ili lli lil lll iii iil lli lli ili lil lii ill li il ll il li", // 2
                 "yyy uuu şşş uuu yyy şşş uuu uşy uyş uuy yuu şuy yu uyu yuy şuy şşy şyş şyy uşy şyu şy yş uş yu uşy uy", // 3
                 "üüü ttt üüü ttt ttt üüü ttt üüü üt tü tü üt tüt üt ttt üüü tüt ütü ttü üüt ütü tüt tt üü tt üü tüt üt", // 4
-                "", // 5
-                "Yukleniyor" // 6
+                "kkk aaa mmm eee lll iii yyy uuu şşş üüü ttt ak kaa em me il li uy yu uş şu akem iluy şşil emüt ak eim ilm emm uyyş ilm iuae ktü emil ütui aylş şuim kilu", // 5
+                "", // 6
+                "Yukleniyor" // 7
             )
-           var levelstringconvert = (level[levelnumber]) 
+          // var levelstringconvert = (level[levelnumber]) 
             if (levelnumber > 5) {
                 levelnumber--
             }
@@ -59,6 +60,7 @@ class MainActivity(levelstringconvert: String) : ComponentActivity() {
                    Text(level[levelnumber])
                     dugme(onClick = { levelnumber++ })
                     dugme2(onClick = { levelnumber-- })
+                  //  dugmerandom(onClick = { randomValues })
                     Yazıyazma(yazı = yazım, labeltext = labeltexts)
              }
             }
