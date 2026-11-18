@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.*
 import androidx.compose.ui.unit.dp
 import tutorial.ar019.keyboardf.ui.theme.KeyboardTheme
 
-class MainActivity : ComponentActivity() {
+class MainActivity(levelstringconvert: String) : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Android 15 and later draw the app under the status and navigation bars. This picks bar
@@ -31,14 +31,19 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             var levelnumber by remember {mutableStateOf(0)}
+            var yazım by remember {mutableStateOf("")}
+            var labeltexts by remember {mutableStateOf("")}
             var level = arrayOf(
-                "kkk aaa kkk aaa kkk aaa kk aaa kka aak kka aka kak aaa kkk aaa kkk aa kkk aak kka aak kak aka",
-                "eee mmm ee mm mm ee em em me me eme mem eme me eme mmm eee eem mme eme mem mme eme em mm ee eme ee mm", 
-                "iii lll iii lll iii lll ii lli iil lil ili lli lil lll iii iil lli lli ili lil lii ill li il ll il li", 
-                "Mazda",
-                "Yukleniyor"
+                "kkk aaa kkk aaa kkk aaa kk aaa kka aak kka aka kak aaa kkk aaa kkk aa kkk aak kka aak kak aka", // 0
+                "eee mmm ee mm mm ee em em me me eme mem eme me eme mmm eee eem mme eme mem mme eme em mm ee eme ee mm", // 1
+                "iii lll iii lll iii lll ii lli iil lil ili lli lil lll iii iil lli lli ili lil lii ill li il ll il li", // 2
+                "yyy uuu şşş uuu yyy şşş uuu uşy uyş uuy yuu şuy yu uyu yuy şuy şşy şyş şyy uşy şyu şy yş uş yu uşy uy", // 3
+                "üüü ttt üüü ttt ttt üüü ttt üüü üt tü tü üt tüt üt ttt üüü tüt ütü ttü üüt ütü tüt tt üü tt üü tüt üt", // 4
+                "", // 5
+                "Yukleniyor" // 6
             )
-            if (levelnumber > 3) {
+           var levelstringconvert = (level[levelnumber]) 
+            if (levelnumber > 5) {
                 levelnumber--
             }
             if (levelnumber < 0) {
@@ -51,10 +56,10 @@ class MainActivity : ComponentActivity() {
             .padding(48.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,) {
-                    Yazıyazma()
+                   Text(level[levelnumber])
                     dugme(onClick = { levelnumber++ })
                     dugme2(onClick = { levelnumber-- })
-                   Text(level[levelnumber])
+                    Yazıyazma(yazı = yazım, labeltext = labeltexts)
              }
             }
            }
@@ -65,11 +70,13 @@ class MainActivity : ComponentActivity() {
 
 
 @Composable
-fun Yazıyazma() {
-    var yazı by rememberSaveable { mutableStateOf("") }
+fun Yazıyazma(yazı: String, labeltext: String) {
+    var yazı by remember { mutableStateOf("") }
+    var labeltext by remember { mutableStateOf("")}
     TextField(
         value = yazı,
         onValueChange = { yazı = it },
+        label = {Text(labeltext)},
      )
     }
  
