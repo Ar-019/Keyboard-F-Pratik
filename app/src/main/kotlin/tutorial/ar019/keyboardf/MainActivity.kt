@@ -19,7 +19,8 @@ import androidx.compose.ui.res.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.unit.dp
-import kotlin.random.Random
+// import kotlin.random.Random
+import	android.util.Log
 import tutorial.ar019.keyboardf.ui.theme.KeyboardTheme
 
 class MainActivity(levelstringconvert: String) : ComponentActivity() {
@@ -68,8 +69,6 @@ class MainActivity(levelstringconvert: String) : ComponentActivity() {
           }
          }
         }
-        
-
 
 @Composable
 fun Yazıyazma(yazı: String, labeltext: String) {
@@ -96,4 +95,7 @@ fun dugme2(onClick: () -> Unit) {
     ) {
         Text("Level Change --")
       }
-     }
+     }  
+     
+// fun wtf(tag: String?, msg: String?, tr: Throwable?) {
+// }  

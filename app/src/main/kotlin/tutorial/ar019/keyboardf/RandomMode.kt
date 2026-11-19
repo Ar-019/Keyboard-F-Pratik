@@ -60,7 +60,7 @@ class RandomMode(levelstringconvert: String) : ComponentActivity() {
         verticalArrangement = Arrangement.spacedBy(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,) {
                    Text(level[levelnumber])
-                    dugmerandom(onClick = { levelnumber })
+                   // dugmerandom(onClick = { levelnumber })
                     Yazıyazmarandom(yazı = yazım, labeltext = labeltexts)
              }
             }
