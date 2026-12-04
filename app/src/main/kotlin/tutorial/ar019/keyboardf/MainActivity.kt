@@ -21,7 +21,13 @@ import androidx.compose.ui.unit.*
 import androidx.compose.ui.unit.dp
 // import kotlin.random.Random
 import	android.util.Log
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement.HorizontalOrVertical
+// import androidx.compose.foundation.layout.BoxScopeInstance.align
+import androidx.compose.ui.Alignment.Horizontal
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.tooling.preview.Preview
+import kotlin.arrayOf
 import tutorial.ar019.keyboardf.ui.theme.KeyboardTheme
 
 class MainActivity() : ComponentActivity() {
@@ -32,9 +38,9 @@ class MainActivity() : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             // var levelstringconvert = (level[levelnumber])
-            KeyboardTheme(dynamicColor = false) {
+            KeyboardTheme(dynamicColor = true) {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Column(modifier = Modifier
+                    Column(Modifier.safeDrawingPadding()
                         .fillMaxSize()
                         .padding(48.dp),
                         verticalArrangement = Arrangement.spacedBy(24.dp),
@@ -57,8 +63,8 @@ fun Yazıyazma() {
     }
     if (levelnumber < 0) {
         levelnumber++
-    } 
-            // val randomValues = levelnumber(Random(0))
+    }
+    // val randomValues = levelnumber(Random(0))
     var level = arrayOf(
         "kkk aaa kkk aaa kkk aaa kk aaa kka aak kka aka kak aaa kkk aaa kkk aa kkk aak kka aak kak aka", // 0
         "eee mmm ee mm mm ee em em me me eme mem eme me eme mmm eee eem mme eme mem mme eme em mm ee eme ee mm", // 1
@@ -69,8 +75,13 @@ fun Yazıyazma() {
         "dd", // 6
         "Yukleniyor" // 7
     )
+    var levelnumberstring = "$level"
+    if (levelnumberstring == yazi) {
+        levelnumber++
+    }
     // var labeltext by remember { mutableStateOf("")}
-                            Text(level[levelnumber])
+    Text(level[levelnumber])
+    
     TextField(
         value = yazi,
         onValueChange = { yazi = it },
@@ -85,26 +96,36 @@ fun Yazıyazma() {
 
 @Composable
 fun dugme(onClick: () -> Unit) {
-    TextButton(onClick = { onClick() },
+    Row(Modifier.safeDrawingPadding(),
+        horizontalArrangement = Arrangement.Start,
     ) {
-        Text("Level Change ++")
+        TextButton(onClick = { onClick() },
+        ) {
+            Text("Level Change ++")
+        }
     }
 }
 
 @Composable
 fun dugme2(onClick: () -> Unit) {
-    TextButton(onClick = { onClick() },
+    Row(Modifier.safeDrawingPadding(),
+        horizontalArrangement = Arrangement.Start,
     ) {
-        Text("Level Change --")
+        TextButton(onClick = { onClick() },
+        ) {
+            Text("Level Change --")
+        }
     }
 }
 
 @Preview(showSystemUi = true)
 @Composable
 fun Preview() {
+    Column {
     Yazıyazma()
-    
+    }
 }
+// fun lengthString(maybeString: String?): Int? = maybeString?.length
 
 // fun wtf(tag: String?, msg: String?, tr: Throwable?) {
 // }
