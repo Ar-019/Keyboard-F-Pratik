@@ -27,6 +27,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import tutorial.ar019.keyboardf.ui.theme.KeyboardTheme
+import tutorial.ar019.keyboardf.*
 
 class MainMenu() : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,18 +37,22 @@ class MainMenu() : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             // var levelstringconvert = (level[levelnumber])
-            KeyboardTheme(dynamicColor = false) {
+            KeyboardTheme(dynamicColor = true) {
                 val baglam = LocalContext.current
                 val intent = Intent(baglam, MainActivity::class.java)
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Column(modifier = Modifier
+                       .safeDrawingPadding()
                        .padding(48.dp)   
                        .fillMaxSize(),
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally, ) {
                         MainMenus(onClick = {
                                 baglam.startActivity(intent)
+                                Toasted()
+                                Log.d("Deneme", "Mesaj")
                             }
+                            
 
                         )
                     }

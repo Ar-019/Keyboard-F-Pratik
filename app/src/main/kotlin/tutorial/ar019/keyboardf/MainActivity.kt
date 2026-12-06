@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.*
 import androidx.compose.ui.unit.dp
 // import kotlin.random.Random
 import	android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement.HorizontalOrVertical
 // import androidx.compose.foundation.layout.BoxScopeInstance.align
@@ -29,6 +30,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.tooling.preview.Preview
 import kotlin.arrayOf
 import tutorial.ar019.keyboardf.ui.theme.KeyboardTheme
+import tutorial.ar019.keyboardf.Toasted
 
 class MainActivity() : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -118,13 +120,13 @@ fun dugme2(onClick: () -> Unit) {
     }
 }
 
-@Preview(showSystemUi = true)
-@Composable
-fun Preview() {
-    Column {
-    Yazıyazma()
-    }
-}
+//@Preview(showSystemUi = true)
+//@Composable
+//fun Preview() {
+//    Column {
+   // Yazıyazma()
+   // }
+//}
 // fun lengthString(maybeString: String?): Int? = maybeString?.length
 
 // fun wtf(tag: String?, msg: String?, tr: Throwable?) {
