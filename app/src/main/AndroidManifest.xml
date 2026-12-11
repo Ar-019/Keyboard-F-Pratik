@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="tutorial.ar019.keyboardf">
+    
+    <uses-permission android:name="android.permission.INTERNET"/>
+    
+    <queries>
+        <intent>
+        <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+        
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

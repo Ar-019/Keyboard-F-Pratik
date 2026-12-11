@@ -1,6 +1,9 @@
 package tutorial.ar019.keyboardf
 
 import android.os.Bundle
+import android.speech.tts.TextToSpeech
+import android.speech.tts.TextToSpeech.Engine
+import android.speech.tts.TextToSpeech.OnInitListener
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -22,13 +25,19 @@ import androidx.compose.ui.unit.dp
 // import kotlin.random.Random
 import	android.util.Log
 import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement.HorizontalOrVertical
+import androidx.compose.material3.TextField
 // import androidx.compose.foundation.layout.BoxScopeInstance.align
 import androidx.compose.ui.Alignment.Horizontal
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import kotlin.arrayOf
+import kotlin.text.toBoolean
 import tutorial.ar019.keyboardf.ui.theme.KeyboardTheme
 import tutorial.ar019.keyboardf.Toasted
 
@@ -58,8 +67,13 @@ class MainActivity() : ComponentActivity() {
 
 @Composable
 fun Yazıyazma() {
+    //var yazilan by remember { mutableStateOf("") }
     var yazi by remember { mutableStateOf("") }
     var levelnumber by remember {mutableStateOf(0)}
+    var ttscontext = LocalContext.current
+    //var textToSpeech = TextToSpeech(ttscontext, TextToSpeech.OnInitListener(ttscontext))
+    //var ttsengine: Engine = ACTION_GET_SAMPLE_TEXT
+    //var listener: OnInitListener = 
     if (levelnumber > 5) {
         levelnumber--
     }
@@ -81,7 +95,7 @@ fun Yazıyazma() {
     if (levelnumberstring == yazi) {
         levelnumber++
     }
-    // var labeltext by remember { mutableStateOf("")}
+    // var labeltext by remember { mutableStateOf("")
     Text(level[levelnumber])
     
     TextField(
@@ -92,8 +106,16 @@ fun Yazıyazma() {
     Card {
         Text(yazi)
     }
+    Row {
     dugme(onClick = { levelnumber++ })
     dugme2(onClick = { levelnumber-- })
+    }
+    
+    dugme(onClick = {
+    TextToSpeech(ttscontext, OnInitListener { yazi }, Engine.INTENT_ACTION_TTS_SERVICE )
+    //TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE
+    }
+    )
 }
 
 @Composable
@@ -119,6 +141,17 @@ fun dugme2(onClick: () -> Unit) {
         }
     }
 }
+
+@Composable
+fun Tts(onClick: () -> Unit) {
+    Column {
+        Button(onClick = {},
+        ) {
+            Text("Text To Speech")
+        }
+    }
+}
+
 
 //@Preview(showSystemUi = true)
 //@Composable
